@@ -1,0 +1,16 @@
+$breakpoints: (
+  "md": 560px,
+  "lg": 992px,
+);
+
+@mixin breakpoint-up($size) {
+  @media (width >= map-get($breakpoints, $size)) {
+    @content;
+  }
+}
+
+@mixin breakpoint-down($size) {
+  @media (width < map-get($breakpoints, $size)) {
+    @content;
+  }
+}
