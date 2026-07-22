@@ -1,0 +1,8 @@
+main {
+  margin: 32px auto;
+  max-width: 90vw;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  justify-items: center;
+}
