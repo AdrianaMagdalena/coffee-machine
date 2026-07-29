@@ -28,5 +28,52 @@
 const wallet = document.querySelector(".wallet");
 
 wallet.addEventListener("click", () => {
-  wallet.classList.toggle("open");
+  wallet.classList.add("open");
+});
+
+const coinsInWallet = [10, 20, 50, 100, 200];
+
+const walletInner = document.querySelector(".wallet__top");
+const coinTemplate = document.createElement("template");
+const coinTemplateHtml = `
+    <div class="coin-wrap">
+        <button class="coin" draggable="true">
+            <div class="coin-inner"></div>
+        </button>
+        <div class="coin-pocket"></div>
+    </div>
+`;
+coinTemplate.innerHTML = coinTemplateHtml.trim();
+
+coinsInWallet.forEach((value) => {
+  const fragment = coinTemplate.content.cloneNode(true);
+  const coinWrap = fragment.querySelector(".coin-wrap");
+  const coin = fragment.querySelector(".coin");
+  const coinInner = fragment.querySelector(".coin-inner");
+  const coinPocket = fragment.querySelector(".coin-pocket");
+
+  coinWrap.classList.add(`coin-wrap--${value}`);
+  coin.setAttribute("data-value", value);
+  coinInner.textContent = value;
+  coinPocket.textContent = Math.floor(Math.random() * 5) + 1;
+
+  walletInner.appendChild(fragment);
+});
+
+import { Coffee } from "./assets/modules/coffees.js";
+
+const coffeeOptions = document.querySelector(".coffee-machine__coffee-options");
+
+const coffees = [
+  { name: "Americano", price: 220 },
+  { name: "Latte", price: 270 },
+  { name: "Espresso", price: 150 },
+];
+
+coffees.forEach((coffee) => {
+  const coffeeChoice = new Coffee({
+    text: coffee.name,
+    price: coffee.price,
+    selector: ".coffee-machine__coffee-options",
+  });
 });

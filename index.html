@@ -8,49 +8,65 @@
   </head>
   <body>
     <main>
-      <section class="coffee-machine__wrap">dfvfdv</section>
+      <section class="coffee-machine__wrap">
+        <div class="coffee-machine">
+          <div class="coffee-machine__left-col"></div>
+          <div class="coffee-machine__mdl-col">
+            <div class="coffee-machine__top"></div>
+            <div class="coffee-machine__main">
+              <img
+                class="coffee-machine__banner"
+                src="./assets/img/banner.png"
+                alt=""
+              />
+              <div class="coffee-machine__instructions">Choose coffe!</div>
+              <div class="coffee-machine__inputs">
+                <div class="coffee-machine__coffee-options"></div>
+                <div class="coffee-machine__coin-input"></div>
+              </div>
+              <div class="coffee-machine__outputs">
+                <div class="coffee-machine__coffee-disp fill">
+                  <div class="coffee-machine__valve">
+                    <div
+                      class="coffee-machine__valve-top coffee-machine__valve-top--l"
+                    ></div>
+                    <div
+                      class="coffee-machine__valve-top coffee-machine__valve-top--r"
+                    ></div>
+                  </div>
+                  <div class="coffee-machine__cup-wrap">
+                    <div class="coffee-machine__cup fall">
+                      <div class="coffee-machine__coffee"></div>
+                    </div>
+                  </div>
+                  <div class="coffee-machine__grid"></div>
+                </div>
+                <div class="coffee-machine__coin-disp">
+                  <div class="coffee-machine__dispensed-coin"></div>
+                  <div class="coffee-machine__dispensed-coin"></div>
+                  <div class="coffee-machine__dispensed-coin"></div>
+                  <div class="coffee-machine__dispensed-coin"></div>
+                  <div class="coffee-machine__dispensed-coin"></div>
+                  <div class="coffee-machine__dispensed-coin"></div>
+                </div>
+              </div>
+            </div>
+            <div class="coffee-machine__btm"></div>
+          </div>
+          <div class="coffee-machine__right-col"></div>
+        </div>
+      </section>
       <section class="wallet__wrap">
         <div class="wallet">
           <div class="wallet__top">
             <div class="wallet__closure">
               <div class="wallet__btn"></div>
             </div>
-            <div class="coin-wrap coin-wrap--10">
-              <div class="coin">
-                <div class="coin-inner">10</div>
-              </div>
-              <div class="coin-pocket"></div>
-            </div>
-            <div class="coin-wrap coin-wrap--20">
-              <div class="coin">
-                <div class="coin-inner">20</div>
-              </div>
-              <div class="coin-pocket"></div>
-            </div>
-            <div class="coin-wrap coin-wrap--50">
-              <div class="coin">
-                <div class="coin-inner">50</div>
-              </div>
-              <div class="coin-pocket"></div>
-            </div>
           </div>
-          <div class="wallet__btm">
-            <div class="coin-wrap coin-wrap--100">
-              <div class="coin">
-                <div class="coin-inner">100</div>
-              </div>
-              <div class="coin-pocket"></div>
-            </div>
-            <div class="coin-wrap coin-wrap--200">
-              <div class="coin">
-                <div class="coin-inner">200</div>
-              </div>
-              <div class="coin-pocket"></div>
-            </div>
-          </div>
+          <div class="wallet__btm"></div>
         </div>
       </section>
     </main>
-    <script src="coffeeMachine.js"></script>
+    <script src="main.js" type="module"></script>
   </body>
 </html>

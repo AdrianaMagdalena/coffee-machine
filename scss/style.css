@@ -19,7 +19,8 @@ img {
 }
 
 main {
-  margin: 32px auto;
+  padding: 32px 16px;
+  margin: 0 auto;
   max-width: 90vw;
   display: grid;
   grid-template-columns: auto 1fr;
@@ -27,9 +28,301 @@ main {
   justify-items: center;
 }
 
+.coffee-machine {
+  justify-self: stretch;
+  background-color: slategray;
+  border: 4px solid #414e5b;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 32px 400px 32px;
+}
+.coffee-machine__mdl-col {
+  display: grid;
+  grid-template-rows: 32px auto 32px;
+}
+.coffee-machine__main {
+  display: grid;
+  gap: 32px;
+}
+.coffee-machine__banner {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  border-width: 4px;
+  border-style: solid;
+  border-color: darkgray lightgrey lightgray darkgray;
+}
+.coffee-machine__instructions {
+  padding: 12px;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  font-family: "Courier New", Courier, monospace;
+  color: yellow;
+  border-radius: 8px;
+  border-width: 3px;
+  border-style: solid;
+  border-color: darkslategray lightblue lightblue darkslategray;
+  background: black;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+.coffee-machine__inputs, .coffee-machine__outputs {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.coffee-machine__coffee-options {
+  display: grid;
+  gap: 12px;
+  flex: 1;
+}
+.coffee-machine__coffee-choice {
+  display: flex;
+  gap: 8px;
+}
+.coffee-machine__coffee-choice-text {
+  flex: 1 1 auto;
+  padding: 12px;
+  border-radius: 8px;
+  border-width: 3px;
+  border-style: solid;
+  border-color: lightgrey darkgray darkgray lightgray;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.coffee-machine__coffee-choice p {
+  margin: 0;
+}
+.coffee-machine__coffee-choice button {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  border-width: 3px;
+  border-style: solid;
+  border-color: lightgrey darkgray darkgray lightgray;
+  background: linear-gradient(137deg, white, darkgray);
+  cursor: pointer;
+}
+.coffee-machine__coffee-choice button:active {
+  border-color: darkgray lightgrey lightgray darkgray;
+  background: linear-gradient(137deg, lightgrey, white);
+}
+.coffee-machine__coin-input {
+  width: 100px;
+  height: 100px;
+  padding: 2px;
+  border-radius: 8px;
+  background-color: rgb(201, 201, 201);
+  border-width: 5px;
+  border-style: solid;
+  border-color: lightgrey darkgray darkgray lightgray;
+  position: relative;
+}
+.coffee-machine__coin-input::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  border-width: 3px;
+  border-style: solid;
+  border-color: lightgrey darkgray darkgray lightgray;
+  background-color: grey;
+}
+.coffee-machine__coin-input::after {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  content: "";
+  display: block;
+  height: calc(100% - 16px);
+  width: 16px;
+  border-radius: 8px;
+  background-color: rgb(32, 32, 32);
+  box-shadow: inset 0 0 4px 5px black;
+}
+.coffee-machine__coffee-disp {
+  flex: 3;
+  width: 100%;
+  aspect-ratio: 1/1;
+  background-color: rgb(32, 32, 32);
+  box-shadow: inset 0 0 20px 5px black;
+  border-radius: 32px;
+  border-width: 10px;
+  border-style: solid;
+  border-color: darkgray lightgrey lightgrey darkgray;
+  display: grid;
+  grid-template-rows: 3fr 5fr 2fr;
+  overflow: hidden;
+}
+.coffee-machine__coffee-disp.fill .coffee-machine__coffee {
+  background-color: rgb(112, 78, 65);
+}
+.coffee-machine__coffee-disp.fill .coffee-machine__valve-top::before {
+  background-color: rgb(112, 78, 65);
+  height: 40px;
+  opacity: 0;
+}
+.coffee-machine__valve {
+  height: 80%;
+  width: 70px;
+  background: linear-gradient(110deg, rgb(71, 85, 99) 0%, slategray 45%, rgb(138, 156, 173) 55%, rgb(71, 85, 99) 100%);
+  border-radius: 0 0 16px 16px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.coffee-machine__valve-top {
+  content: "";
+  display: block;
+  height: 8px;
+  width: 12px;
+  border-radius: 0 0 8px 8px;
+  background-color: slategray;
+  position: absolute;
+  top: 100%;
+}
+.coffee-machine__valve-top--l {
+  left: 18px;
+}
+.coffee-machine__valve-top--r {
+  right: 18px;
+}
+.coffee-machine__valve-top::before {
+  position: absolute;
+  content: "";
+  display: block;
+  width: 4px;
+  height: 0px;
+  background-color: rgb(112, 78, 65);
+  top: 8px;
+  border-radius: 0 0 30% 30%;
+  left: 4px;
+  opacity: 1;
+  transition: height 0.3s linear, opacity 0.1s linear 0.7s;
+}
+.coffee-machine__cup {
+  position: relative;
+  top: 5%;
+  height: 90px;
+  width: 50px;
+  background: linear-gradient(100deg, maroon 0%, maroon 35%, rgb(158, 7, 7) 45%, maroon 60%, maroon 100%);
+  margin: 0 auto;
+  border-radius: 12px;
+  opacity: 0;
+  transform: rotate(-5deg) translate(-7px, 0px);
+}
+.coffee-machine__cup::before {
+  position: absolute;
+  left: -10px;
+  content: "";
+  display: block;
+  border-top: 80px solid maroon;
+  border-left: 10px solid transparent;
+}
+.coffee-machine__cup::after {
+  position: absolute;
+  right: -10px;
+  content: "";
+  display: block;
+  border-top: 80px solid maroon;
+  border-right: 10px solid transparent;
+}
+.coffee-machine__cup.fall {
+  animation-name: cupFall;
+  animation-duration: 1.5s;
+  animation-fill-mode: forwards;
+  transform: rotate(0deg) translate(0px, 30px);
+  cursor: pointer;
+  opacity: 1;
+}
+.coffee-machine__coffee {
+  position: absolute;
+  z-index: 1;
+  top: -15px;
+  left: -10px;
+  width: 70px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid maroon;
+  background-color: rgb(29, 28, 28);
+  transition: background-color 0.3s linear 0.3s;
+}
+.coffee-machine__grid {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0) 20%, rgb(0, 0, 0) 20%, rgb(0, 0, 0) 30%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 40%, rgb(0, 0, 0) 40%, rgb(0, 0, 0) 50%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 60%, rgb(0, 0, 0) 60%, rgb(0, 0, 0) 70%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0) 80%, rgb(0, 0, 0) 80%, rgb(0, 0, 0) 90%, rgba(255, 255, 255, 0) 90%, rgba(255, 255, 255, 0) 100%, rgb(0, 0, 0) 100%);
+}
+.coffee-machine__coin-disp {
+  flex: 2;
+  width: 100%;
+  aspect-ratio: 1/1;
+  background-color: rgb(32, 32, 32);
+  box-shadow: inset 0 0 20px 5px black;
+  border-radius: 24px;
+  border-width: 7px;
+  border-style: solid;
+  border-color: darkgray lightgrey lightgrey darkgray;
+  overflow: hidden;
+  display: grid;
+  align-content: end;
+  justify-content: center;
+  padding: 0 0 2px 0;
+  gap: 1px;
+}
+.coffee-machine__dispensed-coin {
+  background-color: rgb(180, 132, 59);
+  height: 10px;
+  width: 70px;
+  border-radius: 2px;
+  border-bottom: 2px solid rgb(121, 88, 39);
+  cursor: pointer;
+}
+.coffee-machine__dispensed-coin:nth-child(2n) {
+  transform: translateX(5px);
+}
+.coffee-machine__dispensed-coin:nth-child(3n) {
+  transform: translateX(-5px);
+}
+
+@keyframes cupFall {
+  0% {
+    opacity: 0;
+    transform: rotate(-5deg) translate(-7px, 0px);
+  }
+  30% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(-5deg) translate(-7px, 0px);
+  }
+  60% {
+    transform: rotate(-5deg) translate(-7px, 30px);
+  }
+  70% {
+    transform: rotate(5deg) translate(7px, 30px);
+  }
+  80% {
+    transform: rotate(0deg) translate(0px, 30px);
+  }
+  100% {
+    transform: translateY(30px);
+  }
+}
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 15px yellow, 0 0 20px yellow;
+  }
+  to {
+    text-shadow: 0 0 10px #fff, 0 0 13px #fff, 0 0 16px yellow, 0 0 20px yellow;
+  }
+}
 .wallet {
   position: relative;
   display: flex;
+  cursor: pointer;
 }
 .wallet__top, .wallet__btm {
   flex-shrink: 0;
@@ -43,17 +336,16 @@ main {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 8px;
-  padding: 8px;
+  padding: 12px;
 }
 .wallet__top {
   position: absolute;
   z-index: 1;
-  padding-right: 16px;
+  padding-right: 24px;
 }
 .wallet__btm {
   position: relative;
-  padding-left: 16px;
+  padding-left: 24px;
 }
 .wallet__closure {
   height: 60px;
@@ -81,6 +373,9 @@ main {
   transform: translateY(-50%);
   box-shadow: 0 0 3px 1px rgb(68, 23, 23);
   outline-offset: -6px;
+}
+.wallet.open {
+  cursor: default;
 }
 .wallet.open .wallet__top {
   position: static;
@@ -112,21 +407,6 @@ main {
   display: none;
   place-items: center;
 }
-.coin-wrap--20 {
-  grid-column: 2;
-  grid-row: 2;
-}
-.coin-wrap--50 {
-  grid-column: 3;
-}
-.coin-wrap--100 {
-  grid-column: 1;
-  grid-row: 2;
-}
-.coin-wrap--200 {
-  grid-row: 1;
-  grid-column: 2;
-}
 
 .coin-pocket {
   width: 100%;
@@ -137,19 +417,27 @@ main {
   border: 2px solid rgb(68, 23, 23);
   outline-offset: -6px;
   border-radius: 0 0 8px 8px;
-  height: 30%;
   align-self: flex-end;
   z-index: 5;
   box-shadow: 0 -2px 6px 0px rgb(68, 23, 23);
+  font-size: 16px;
+  text-align: center;
+  line-height: 150%;
+  display: grid;
+  place-content: center;
+  font-weight: bold;
+  color: rgb(68, 23, 23);
 }
 
 .coin {
+  padding: 0;
   border: 8px solid rgb(180, 132, 59);
   background-color: rgb(240, 206, 134);
   box-shadow: 0 -1px 8px 2px rgb(68, 23, 23);
   border-radius: 50%;
-  width: 80%;
-  aspect-ratio: 1/1;
+  width: 70px;
+  height: 70px;
+  cursor: pointer;
 }
 .coin-inner {
   height: 100%;
